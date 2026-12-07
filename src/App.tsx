@@ -2,6 +2,7 @@ import {
   BarChart3,
   BookOpen,
   Check,
+  Code2,
   Eye,
   FilePlus2,
   History,
@@ -472,6 +473,19 @@ export function App() {
           </div>
         )}
       </main>
+
+      {/* Footer (hidden on print) */}
+      <footer className="no-print border-t border-[#E4E7EB] bg-white mt-8">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#64748B]">
+          <span>FacturaPro · Sistema de Facturación Multi-Rubro</span>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F8FAFC] border border-[#E4E7EB] text-[#334155]">
+            <Code2 size={13} className="text-[#1E3A5F]" />
+            <span>
+              Dev <strong className="font-semibold text-[#0F172A]">Ezequiel Luis Lucca</strong>
+            </span>
+          </div>
+        </div>
+      </footer>
     </div>
   )
 }
