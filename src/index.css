@@ -36,10 +36,10 @@
   }
 }
 
-/* Print Styles for crisp A4 PDF export */
+/* Print Styles for crisp A4 PDF export (margin: 0 hides browser URL/Vercel header & footer) */
 @page {
   size: A4 portrait;
-  margin: 10mm;
+  margin: 0;
 }
 
 @media print {
@@ -76,6 +76,7 @@
     border: none !important;
     border-radius: 0 !important;
     margin: 0 !important;
-    padding: 0 !important;
+    padding: 12mm !important;
+    box-sizing: border-box !important;
   }
 }

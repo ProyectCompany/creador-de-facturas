@@ -363,7 +363,7 @@ export function InvoicePreview({ invoice }: InvoicePreviewProps) {
 
         {/* Footer Signature */}
         <div className="pt-4 border-t border-dashed border-[#E4E7EB] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-[11px] text-[#94A3B8]">
-          <span>Documento generado con FacturaPro Multi-Rubro</span>
+          <span className="font-medium text-[#64748B]">Dev Ezequiel Luis Lucca</span>
           <span>
             {invoice.documentKind === 'PRESUPUESTO'
               ? 'Documento no válido como factura fiscal — Sujeto a aprobación'
