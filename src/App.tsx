@@ -235,27 +235,27 @@ export function App() {
   ]
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
+    <div className="min-h-screen flex flex-col bg-black text-[#F8FAFC]">
       {/* Top Navbar (hidden on print) */}
-      <header className="no-print sticky top-0 z-30 bg-white border-b border-[#E4E7EB]">
+      <header className="no-print sticky top-0 z-30 bg-[#0A0A0D]/95 backdrop-blur border-b border-[#26262C]">
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           {/* Brand */}
           <div className="flex items-center gap-3 shrink-0">
-            <div className="w-9 h-9 rounded-lg bg-[#1E3A5F] text-white flex items-center justify-center">
+            <div className="w-9 h-9 rounded-lg bg-[#15803D] text-[#FACC15] border border-[#FACC15]/70 flex items-center justify-center">
               <Receipt size={20} />
             </div>
             <div>
-              <h1 className="text-sm sm:text-base font-extrabold tracking-tight text-[#0F172A] leading-none">
+              <h1 className="text-sm sm:text-base font-extrabold tracking-tight text-white leading-none">
                 FacturaPro
               </h1>
-              <p className="text-[11px] text-[#64748B] mt-0.5 hidden sm:block">
+              <p className="text-[11px] text-[#A1A1AA] mt-0.5 hidden sm:block">
                 Sistema de Facturación Multi-Rubro
               </p>
             </div>
           </div>
 
           {/* Nav Tabs */}
-          <nav className="hidden md:flex items-center gap-1 bg-[#F1F5F9] p-1 rounded-xl">
+          <nav className="hidden md:flex items-center gap-1.5 bg-[#121216] border border-[#26262C] p-1 rounded-xl">
             {navItems.map((item) => {
               const Icon = item.icon
               const active = activeTab === item.id
@@ -266,14 +266,20 @@ export function App() {
                   onClick={() => setActiveTab(item.id)}
                   className={`btn-press cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                     active
-                      ? 'bg-white text-[#1E3A5F] shadow-xs'
-                      : 'text-[#475569] hover:text-[#0F172A]'
+                      ? 'bg-[#15803D] text-[#FACC15] border border-[#FACC15]/80'
+                      : 'text-[#D4D4D8] hover:text-[#FACC15] hover:bg-[#052E16]/70 border border-transparent'
                   }`}
                 >
                   <Icon size={14} />
                   <span>{item.label}</span>
                   {typeof item.badge === 'number' && item.badge > 0 && (
-                    <span className="text-[10px] font-mono-num px-1.5 py-0.2 rounded-full bg-[#E2E8F0] text-[#334155]">
+                    <span
+                      className={`text-[10px] font-mono-num px-1.5 py-0.2 rounded-full ${
+                        active
+                          ? 'bg-[#052E16] text-[#FACC15]'
+                          : 'bg-[#26262C] text-[#E4E4E7]'
+                      }`}
+                    >
                       {item.badge}
                     </span>
                   )}
@@ -287,7 +293,7 @@ export function App() {
             <button
               type="button"
               onClick={() => handleNewInvoice()}
-              className="btn-press cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#CBD5E1] bg-white text-xs font-semibold text-[#334155] hover:bg-[#F8FAFC]"
+              className="btn-press cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#22C55E]/70 bg-[#052E16] text-xs font-semibold text-[#FACC15] hover:bg-[#14532D]"
               title="Crear un comprobante nuevo"
             >
               <FilePlus2 size={15} />
@@ -297,7 +303,7 @@ export function App() {
             <button
               type="button"
               onClick={() => handleSaveInvoice()}
-              className="btn-press cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#059669] text-white text-xs font-semibold hover:bg-[#047857]"
+              className="btn-press cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#15803D] text-[#FACC15] border border-[#FACC15]/80 text-xs font-bold hover:bg-[#166534]"
             >
               <Save size={15} />
               <span>Guardar</span>
@@ -306,7 +312,7 @@ export function App() {
             <button
               type="button"
               onClick={handlePrint}
-              className="btn-press cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#1E3A5F] text-white text-xs font-semibold hover:bg-[#162C49]"
+              className="btn-press cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#15803D] text-[#FACC15] border border-[#FACC15]/80 text-xs font-bold hover:bg-[#166534]"
             >
               <Printer size={15} />
               <span className="hidden sm:inline">Imprimir / PDF</span>
@@ -315,7 +321,7 @@ export function App() {
         </div>
 
         {/* Mobile Nav */}
-        <div className="md:hidden border-t border-[#E4E7EB] px-3 py-2 flex items-center gap-1 overflow-x-auto bg-white">
+        <div className="md:hidden border-t border-[#26262C] px-3 py-2 flex items-center gap-1.5 overflow-x-auto bg-[#0A0A0D]">
           {navItems.map((item) => {
             const Icon = item.icon
             const active = activeTab === item.id
@@ -324,10 +330,10 @@ export function App() {
                 key={item.id}
                 type="button"
                 onClick={() => setActiveTab(item.id)}
-                className={`cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap ${
+                className={`cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap border ${
                   active
-                    ? 'bg-[#1E3A5F] text-white'
-                    : 'text-[#475569] bg-[#F1F5F9]'
+                    ? 'bg-[#15803D] text-[#FACC15] border-[#FACC15]/80'
+                    : 'text-[#D4D4D8] bg-[#141418] border-[#26262C]'
                 }`}
               >
                 <Icon size={13} />
@@ -340,7 +346,7 @@ export function App() {
 
       {/* Save Toast Banner */}
       {saveBanner && (
-        <div className="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 bg-[#065F46] text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg">
+        <div className="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 bg-[#15803D] text-[#FACC15] border border-[#FACC15] text-xs font-bold px-4 py-2.5 rounded-xl shadow-lg">
           <Check size={15} />
           <span>{saveBanner}</span>
         </div>
@@ -351,14 +357,14 @@ export function App() {
         {activeTab === 'editor' && (
           <div>
             {/* Mobile Toggle Form / Preview */}
-            <div className="no-print xl:hidden mb-4 flex items-center gap-2 bg-white p-1.5 rounded-xl border border-[#E4E7EB]">
+            <div className="no-print xl:hidden mb-4 flex items-center gap-2 bg-[#0D0D10] p-1.5 rounded-xl border border-[#26262C]">
               <button
                 type="button"
                 onClick={() => setMobileView('form')}
-                className={`cursor-pointer flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold ${
+                className={`cursor-pointer flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold border ${
                   mobileView === 'form'
-                    ? 'bg-[#1E3A5F] text-white'
-                    : 'text-[#475569]'
+                    ? 'bg-[#15803D] text-[#FACC15] border-[#FACC15]/80'
+                    : 'text-[#D4D4D8] border-transparent'
                 }`}
               >
                 <PenLine size={14} />
@@ -367,10 +373,10 @@ export function App() {
               <button
                 type="button"
                 onClick={() => setMobileView('preview')}
-                className={`cursor-pointer flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold ${
+                className={`cursor-pointer flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold border ${
                   mobileView === 'preview'
-                    ? 'bg-[#1E3A5F] text-white'
-                    : 'text-[#475569]'
+                    ? 'bg-[#15803D] text-[#FACC15] border-[#FACC15]/80'
+                    : 'text-[#D4D4D8] border-transparent'
                 }`}
               >
                 <Eye size={14} />
@@ -402,10 +408,10 @@ export function App() {
                 }`}
               >
                 <div className="no-print flex items-center justify-between mb-2.5 px-1">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#FACC15]">
                     Vista Previa en Vivo (Formato A4)
                   </span>
-                  <span className="text-[11px] text-[#64748B]">
+                  <span className="text-[11px] text-[#A1A1AA]">
                     Listo para imprimir o guardar como PDF
                   </span>
                 </div>
@@ -475,13 +481,13 @@ export function App() {
       </main>
 
       {/* Footer (hidden on print) */}
-      <footer className="no-print border-t border-[#E4E7EB] bg-white mt-8">
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#64748B]">
+      <footer className="no-print border-t border-[#26262C] bg-[#0A0A0D] mt-8">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#A1A1AA]">
           <span>FacturaPro · Sistema de Facturación Multi-Rubro</span>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F8FAFC] border border-[#E4E7EB] text-[#334155]">
-            <Code2 size={13} className="text-[#1E3A5F]" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#052E16] border border-[#22C55E]/60 text-[#FACC15]">
+            <Code2 size={13} className="text-[#FACC15]" />
             <span>
-              Dev <strong className="font-semibold text-[#0F172A]">Ezequiel Luis Lucca</strong>
+              Dev <strong className="font-semibold text-[#FEF08A]">Ezequiel Luis Lucca</strong>
             </span>
           </div>
         </div>

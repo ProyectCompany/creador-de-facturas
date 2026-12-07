@@ -212,19 +212,19 @@ export function InvoiceEditor({
   return (
     <div className="space-y-5">
       {toastMsg && (
-        <div className="fixed bottom-5 right-5 z-50 bg-[#0F172A] text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg border border-white/10">
+        <div className="fixed bottom-5 right-5 z-50 bg-[#15803D] text-[#FACC15] text-xs font-bold px-4 py-2.5 rounded-lg shadow-lg border border-[#FACC15]">
           {toastMsg}
         </div>
       )}
 
       {/* 1. Rubro / Especialidad */}
-      <section className="bg-white rounded-xl border border-[#E4E7EB] p-4 sm:p-5">
+      <section className="bg-[#0D0D10] rounded-xl border border-[#26262C] p-4 sm:p-5">
         <div className="flex items-center justify-between gap-2 mb-3">
           <div>
-            <h3 className="text-sm font-bold text-[#0F172A]">
+            <h3 className="text-sm font-bold text-white">
               1. Selecciona el Rubro / Servicio
             </h3>
-            <p className="text-xs text-[#64748B]">
+            <p className="text-xs text-[#A1A1AA]">
               Adapta los campos técnicos, garantías y el catálogo rápido de precios.
             </p>
           </div>
@@ -251,24 +251,24 @@ export function InvoiceEditor({
                 onClick={() => handleSelectTrade(id)}
                 className={`btn-press cursor-pointer flex items-center gap-2.5 p-2.5 rounded-lg border text-left transition-colors ${
                   active
-                    ? 'border-[#1E3A5F] bg-[#1E3A5F]/5 ring-1 ring-[#1E3A5F]'
-                    : 'border-[#E4E7EB] hover:bg-[#F8FAFC]'
+                    ? 'border-[#FACC15] bg-[#052E16] ring-1 ring-[#FACC15]'
+                    : 'border-[#26262C] bg-[#141418] hover:border-[#22C55E]/70 hover:bg-[#052E16]/50'
                 }`}
               >
                 <div
                   className="w-8 h-8 rounded-md flex items-center justify-center shrink-0"
                   style={{
-                    backgroundColor: active ? t.accentColor : t.bgSoft,
-                    color: active ? '#FFFFFF' : t.textColor,
+                    backgroundColor: active ? '#15803D' : t.bgSoft,
+                    color: active ? '#FACC15' : t.textColor,
                   }}
                 >
                   <TradeIcon tradeId={id} size={16} />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs font-semibold text-[#0F172A] leading-tight truncate">
+                  <div className={`text-xs font-semibold leading-tight truncate ${active ? 'text-[#FACC15]' : 'text-white'}`}>
                     {t.shortName}
                   </div>
-                  <div className="text-[10px] text-[#64748B] truncate">
+                  <div className="text-[10px] text-[#A1A1AA] truncate">
                     {t.name}
                   </div>
                 </div>
@@ -279,20 +279,20 @@ export function InvoiceEditor({
       </section>
 
       {/* 2. Tipo de Comprobante y Numeración */}
-      <section className="bg-white rounded-xl border border-[#E4E7EB] p-4 sm:p-5 space-y-4">
-        <h3 className="text-sm font-bold text-[#0F172A]">
+      <section className="bg-[#0D0D10] rounded-xl border border-[#26262C] p-4 sm:p-5 space-y-4">
+        <h3 className="text-sm font-bold text-white">
           2. Datos del Comprobante
         </h3>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div>
-            <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+            <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
               Tipo
             </label>
             <select
               value={invoice.documentKind}
               onChange={(e) => updateField('documentKind', e.target.value as DocumentKind)}
-              className="w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-2 text-xs font-medium text-[#0F172A] focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] px-2.5 py-2 text-xs font-medium text-white focus:outline-none focus:border-[#FACC15]"
             >
               <option value="FACTURA">Factura</option>
               <option value="PRESUPUESTO">Presupuesto</option>
@@ -301,14 +301,14 @@ export function InvoiceEditor({
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+            <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
               Categoría / Letra
             </label>
             <select
               value={invoice.letter}
               disabled={invoice.documentKind !== 'FACTURA'}
               onChange={(e) => updateField('letter', e.target.value as InvoiceLetter)}
-              className="w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-2 text-xs font-medium text-[#0F172A] disabled:bg-[#F1F5F9] disabled:text-[#94A3B8] focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] px-2.5 py-2 text-xs font-medium text-white disabled:bg-[#09090B] disabled:text-[#52525B] focus:outline-none focus:border-[#FACC15]"
             >
               <option value="C">Factura C</option>
               <option value="B">Factura B</option>
@@ -318,7 +318,7 @@ export function InvoiceEditor({
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+            <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
               Punto de Venta
             </label>
             <input
@@ -326,12 +326,12 @@ export function InvoiceEditor({
               value={invoice.pointOfSale}
               onChange={(e) => updateField('pointOfSale', e.target.value)}
               placeholder="0001"
-              className="w-full rounded-lg border border-[#CBD5E1] px-2.5 py-2 text-xs font-mono-num focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-2.5 py-2 text-xs font-mono-num focus:outline-none focus:border-[#FACC15]"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+            <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
               Número
             </label>
             <input
@@ -339,44 +339,44 @@ export function InvoiceEditor({
               value={invoice.number}
               onChange={(e) => updateField('number', e.target.value)}
               placeholder="00000001"
-              className="w-full rounded-lg border border-[#CBD5E1] px-2.5 py-2 text-xs font-mono-num focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-2.5 py-2 text-xs font-mono-num focus:outline-none focus:border-[#FACC15]"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           <div>
-            <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+            <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
               Fecha Emisión
             </label>
             <input
               type="date"
               value={invoice.issueDate}
               onChange={(e) => updateField('issueDate', e.target.value)}
-              className="w-full rounded-lg border border-[#CBD5E1] px-2.5 py-2 text-xs font-mono-num focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-2.5 py-2 text-xs font-mono-num focus:outline-none focus:border-[#FACC15]"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+            <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
               Vencimiento
             </label>
             <input
               type="date"
               value={invoice.dueDate}
               onChange={(e) => updateField('dueDate', e.target.value)}
-              className="w-full rounded-lg border border-[#CBD5E1] px-2.5 py-2 text-xs font-mono-num focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-2.5 py-2 text-xs font-mono-num focus:outline-none focus:border-[#FACC15]"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+            <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
               Moneda
             </label>
             <select
               value={invoice.currency}
               onChange={(e) => updateField('currency', e.target.value as CurrencyCode)}
-              className="w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-2 text-xs font-medium focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-2.5 py-2 text-xs font-medium focus:outline-none focus:border-[#FACC15]"
             >
               {Object.values(CURRENCIES).map((c) => (
                 <option key={c.code} value={c.code}>
@@ -387,13 +387,13 @@ export function InvoiceEditor({
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+            <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
               Estado
             </label>
             <select
               value={invoice.status}
               onChange={(e) => updateField('status', e.target.value as InvoiceStatus)}
-              className="w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-2 text-xs font-medium focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-2.5 py-2 text-xs font-medium focus:outline-none focus:border-[#FACC15]"
             >
               <option value="borrador">Borrador</option>
               <option value="emitida">Emitida</option>
@@ -403,13 +403,13 @@ export function InvoiceEditor({
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+            <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
               Diseño Hoja
             </label>
             <select
               value={invoice.template}
               onChange={(e) => updateField('template', e.target.value as InvoiceTemplate)}
-              className="w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-2 text-xs font-medium focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-2.5 py-2 text-xs font-medium focus:outline-none focus:border-[#FACC15]"
             >
               <option value="corporativa">Corporativa</option>
               <option value="tecnica">Técnica</option>
@@ -420,134 +420,134 @@ export function InvoiceEditor({
       </section>
 
       {/* 3. Emisor (Colapsable) */}
-      <section className="bg-white rounded-xl border border-[#E4E7EB] overflow-hidden">
+      <section className="bg-[#0D0D10] rounded-xl border border-[#26262C] overflow-hidden">
         <button
           type="button"
           onClick={() => setIssuerExpanded((v) => !v)}
-          className="cursor-pointer w-full flex items-center justify-between p-4 sm:px-5 text-left hover:bg-[#F8FAFC] transition-colors"
+          className="cursor-pointer w-full flex items-center justify-between p-4 sm:px-5 text-left hover:bg-[#141418] transition-colors"
         >
           <div className="flex items-center gap-2.5">
-            <Building2 size={17} className="text-[#1E3A5F]" />
+            <Building2 size={17} className="text-[#FACC15]" />
             <div>
-              <h3 className="text-sm font-bold text-[#0F172A]">
+              <h3 className="text-sm font-bold text-white">
                 3. Tus Datos de Emisor ({invoice.issuer.businessName || 'Sin configurar'})
               </h3>
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-[#A1A1AA]">
                 Razón social, CUIT, alias bancario y logo
               </p>
             </div>
           </div>
-          {issuerExpanded ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+          {issuerExpanded ? <ChevronUp size={18} className="text-[#FACC15]" /> : <ChevronDown size={18} className="text-[#A1A1AA]" />}
         </button>
 
         {issuerExpanded && (
-          <div className="px-4 pb-5 pt-2 sm:px-5 border-t border-[#E4E7EB] space-y-3">
+          <div className="px-4 pb-5 pt-2 sm:px-5 border-t border-[#26262C] space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+                <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
                   Nombre Comercial / Estudio / Taller
                 </label>
                 <input
                   type="text"
                   value={invoice.issuer.businessName}
                   onChange={(e) => handleIssuerChange('businessName', e.target.value)}
-                  className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+                  className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+                <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
                   Titular / Profesional
                 </label>
                 <input
                   type="text"
                   value={invoice.issuer.ownerName}
                   onChange={(e) => handleIssuerChange('ownerName', e.target.value)}
-                  className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+                  className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+                <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
                   CUIT / RFC / ID Fiscal
                 </label>
                 <input
                   type="text"
                   value={invoice.issuer.taxId}
                   onChange={(e) => handleIssuerChange('taxId', e.target.value)}
-                  className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs font-mono-num focus:outline-none focus:border-[#1E3A5F]"
+                  className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs font-mono-num focus:outline-none focus:border-[#FACC15]"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+                <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
                   Condición frente al IVA
                 </label>
                 <input
                   type="text"
                   value={invoice.issuer.taxCondition}
                   onChange={(e) => handleIssuerChange('taxCondition', e.target.value)}
-                  className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+                  className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+                <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
                   Teléfono / WhatsApp
                 </label>
                 <input
                   type="text"
                   value={invoice.issuer.phone}
                   onChange={(e) => handleIssuerChange('phone', e.target.value)}
-                  className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+                  className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+                <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
                   Email
                 </label>
                 <input
                   type="email"
                   value={invoice.issuer.email}
                   onChange={(e) => handleIssuerChange('email', e.target.value)}
-                  className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+                  className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+                <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
                   Dirección Comercial
                 </label>
                 <input
                   type="text"
                   value={invoice.issuer.address}
                   onChange={(e) => handleIssuerChange('address', e.target.value)}
-                  className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+                  className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+                <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
                   Sitio Web / Portfolio
                 </label>
                 <input
                   type="text"
                   value={invoice.issuer.website}
                   onChange={(e) => handleIssuerChange('website', e.target.value)}
-                  className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+                  className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+              <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
                 Datos Bancarios (CBU / CVU / Alias / PayPal)
               </label>
               <input
                 type="text"
                 value={invoice.issuer.bankInfo}
                 onChange={(e) => handleIssuerChange('bankInfo', e.target.value)}
-                className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs font-mono-num focus:outline-none focus:border-[#1E3A5F]"
+                className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs font-mono-num focus:outline-none focus:border-[#FACC15]"
               />
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
               <div className="flex items-center gap-2">
-                <label className="btn-press cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#CBD5E1] text-xs font-medium text-[#334155] hover:bg-[#F8FAFC]">
+                <label className="btn-press cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#22C55E]/70 bg-[#052E16] text-xs font-semibold text-[#FACC15] hover:bg-[#14532D]">
                   <Upload size={14} />
                   <span>Subir Logo</span>
                   <input
@@ -561,7 +561,7 @@ export function InvoiceEditor({
                   <button
                     type="button"
                     onClick={() => handleIssuerChange('logoDataUrl', undefined)}
-                    className="cursor-pointer text-xs text-[#DC2626] hover:underline"
+                    className="cursor-pointer text-xs text-[#F87171] hover:underline"
                   >
                     Quitar logo
                   </button>
@@ -574,7 +574,7 @@ export function InvoiceEditor({
                   onSaveDefaultIssuer(invoice.issuer)
                   notify('Datos de emisor guardados como predeterminados')
                 }}
-                className="btn-press cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1E3A5F] text-white text-xs font-semibold hover:bg-[#162C49]"
+                className="btn-press cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#15803D] text-[#FACC15] border border-[#FACC15]/80 text-xs font-bold hover:bg-[#166534]"
               >
                 <Save size={14} />
                 <span>Guardar como predeterminado</span>
@@ -585,9 +585,9 @@ export function InvoiceEditor({
       </section>
 
       {/* 4. Cliente */}
-      <section className="bg-white rounded-xl border border-[#E4E7EB] p-4 sm:p-5 space-y-3">
+      <section className="bg-[#0D0D10] rounded-xl border border-[#26262C] p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-bold text-[#0F172A]">4. Datos del Cliente</h3>
+          <h3 className="text-sm font-bold text-white">4. Datos del Cliente</h3>
 
           <div className="flex items-center gap-2">
             {clients.length > 0 && (
@@ -595,7 +595,7 @@ export function InvoiceEditor({
                 <select
                   value=""
                   onChange={(e) => handleSelectSavedClient(e.target.value)}
-                  className="rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] pl-2.5 pr-7 py-1.5 text-xs font-medium text-[#334155] focus:outline-none focus:border-[#1E3A5F]"
+                  className="rounded-lg border border-[#2E2E36] bg-[#141418] pl-2.5 pr-7 py-1.5 text-xs font-medium text-white focus:outline-none focus:border-[#FACC15]"
                 >
                   <option value="" disabled>
                     Cargar cliente guardado...
@@ -619,10 +619,10 @@ export function InvoiceEditor({
                 onSaveClient(invoice.client)
                 notify('Cliente guardado en la agenda')
               }}
-              className="btn-press cursor-pointer inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#CBD5E1] text-xs font-medium text-[#334155] hover:bg-[#F8FAFC]"
+              className="btn-press cursor-pointer inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#22C55E]/70 bg-[#052E16] text-xs font-semibold text-[#FACC15] hover:bg-[#14532D]"
               title="Guardar en Agenda de Clientes"
             >
-              {invoice.client.id ? <UserCheck size={14} className="text-[#059669]" /> : <UserPlus size={14} />}
+              {invoice.client.id ? <UserCheck size={14} className="text-[#4ADE80]" /> : <UserPlus size={14} />}
               <span>Guardar cliente</span>
             </button>
           </div>
@@ -630,7 +630,7 @@ export function InvoiceEditor({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+            <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
               Nombre / Razón Social *
             </label>
             <input
@@ -638,11 +638,11 @@ export function InvoiceEditor({
               value={invoice.client.name}
               onChange={(e) => handleClientChange('name', e.target.value)}
               placeholder="Ej: Estudio Jurídico López / Juan García"
-              className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+            <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
               CUIT / DNI / RUC / NIF
             </label>
             <input
@@ -650,17 +650,17 @@ export function InvoiceEditor({
               value={invoice.client.taxId}
               onChange={(e) => handleClientChange('taxId', e.target.value)}
               placeholder="Ej: 20-30456789-3"
-              className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs font-mono-num focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs font-mono-num focus:outline-none focus:border-[#FACC15]"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+            <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
               Condición Fiscal
             </label>
             <select
               value={invoice.client.taxCondition}
               onChange={(e) => handleClientChange('taxCondition', e.target.value)}
-              className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
             >
               <option value="Consumidor Final">Consumidor Final</option>
               <option value="Responsable Inscripto">Responsable Inscripto</option>
@@ -670,7 +670,7 @@ export function InvoiceEditor({
             </select>
           </div>
           <div>
-            <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+            <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
               Teléfono / WhatsApp
             </label>
             <input
@@ -678,11 +678,11 @@ export function InvoiceEditor({
               value={invoice.client.phone}
               onChange={(e) => handleClientChange('phone', e.target.value)}
               placeholder="+54 9 11 ..."
-              className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+            <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
               Email
             </label>
             <input
@@ -690,11 +690,11 @@ export function InvoiceEditor({
               value={invoice.client.email}
               onChange={(e) => handleClientChange('email', e.target.value)}
               placeholder="cliente@correo.com"
-              className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+            <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
               Domicilio
             </label>
             <input
@@ -702,14 +702,14 @@ export function InvoiceEditor({
               value={invoice.client.address}
               onChange={(e) => handleClientChange('address', e.target.value)}
               placeholder="Calle, número, localidad"
-              className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
             />
           </div>
         </div>
       </section>
 
       {/* 5. Campos Técnicos Específicos del Rubro */}
-      <section className="bg-white rounded-xl border border-[#E4E7EB] p-4 sm:p-5 space-y-3">
+      <section className="bg-[#0D0D10] rounded-xl border border-[#26262C] p-4 sm:p-5 space-y-3">
         <div className="flex items-center gap-2">
           <div
             className="w-6 h-6 rounded flex items-center justify-center"
@@ -718,10 +718,10 @@ export function InvoiceEditor({
             <TradeIcon tradeId={invoice.tradeId} size={14} />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-[#0F172A]">
+            <h3 className="text-sm font-bold text-white">
               5. Detalles Técnicos — {currentTrade.name}
             </h3>
-            <p className="text-xs text-[#64748B]">
+            <p className="text-xs text-[#A1A1AA]">
               Opcionales: solo aparecen en la factura si los completas.
             </p>
           </div>
@@ -730,7 +730,7 @@ export function InvoiceEditor({
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {currentTrade.extraFields.map((field) => (
             <div key={field.key}>
-              <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+              <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
                 {field.label}
               </label>
               <input
@@ -738,7 +738,7 @@ export function InvoiceEditor({
                 value={invoice.extraFields[field.key] || ''}
                 onChange={(e) => handleExtraFieldChange(field.key, e.target.value)}
                 placeholder={field.placeholder}
-                className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+                className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
               />
             </div>
           ))}
@@ -746,13 +746,13 @@ export function InvoiceEditor({
       </section>
 
       {/* 6. Ítems y Catálogo Rápido */}
-      <section className="bg-white rounded-xl border border-[#E4E7EB] p-4 sm:p-5 space-y-4">
+      <section className="bg-[#0D0D10] rounded-xl border border-[#26262C] p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-bold text-[#0F172A]">
+            <h3 className="text-sm font-bold text-white">
               6. Servicios y Conceptos a Facturar
             </h3>
-            <p className="text-xs text-[#64748B]">
+            <p className="text-xs text-[#A1A1AA]">
               Agrega ítems desde el catálogo del rubro o carga conceptos personalizados.
             </p>
           </div>
@@ -761,7 +761,7 @@ export function InvoiceEditor({
             <button
               type="button"
               onClick={() => setCatalogOpen((v) => !v)}
-              className="btn-press cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] text-xs font-semibold text-[#1E3A5F] hover:bg-[#F1F5F9]"
+              className="btn-press cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#22C55E]/70 bg-[#052E16] text-xs font-semibold text-[#FACC15] hover:bg-[#14532D]"
             >
               <BookOpen size={14} />
               <span>{catalogOpen ? 'Ocultar catálogo' : 'Ver catálogo rápido'}</span>
@@ -769,7 +769,7 @@ export function InvoiceEditor({
             <button
               type="button"
               onClick={addBlankItem}
-              className="btn-press cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1E3A5F] text-white text-xs font-semibold hover:bg-[#162C49]"
+              className="btn-press cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#15803D] text-[#FACC15] border border-[#FACC15]/80 text-xs font-bold hover:bg-[#166534]"
             >
               <Plus size={14} />
               <span>Ítem libre</span>
@@ -779,40 +779,40 @@ export function InvoiceEditor({
 
         {/* Quick Catalog Picker */}
         {catalogOpen && (
-          <div className="rounded-xl border border-[#E4E7EB] bg-[#F8FAFC] p-3.5 space-y-3">
+          <div className="rounded-xl border border-[#26262C] bg-[#141418] p-3.5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#1E3A5F]">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#FACC15]">
                 <Sparkles size={14} />
                 <span>Catálogo rápido: {showAllTradesCatalog ? 'Todos los rubros' : currentTrade.name}</span>
               </div>
 
               <div className="flex items-center gap-2">
                 <div className="relative">
-                  <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
+                  <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
                   <input
                     type="text"
                     value={catalogSearch}
                     onChange={(e) => setCatalogSearch(e.target.value)}
                     placeholder="Buscar servicio..."
-                    className="pl-7 pr-6 py-1 rounded-md border border-[#CBD5E1] bg-white text-xs focus:outline-none focus:border-[#1E3A5F] w-44"
+                    className="pl-7 pr-6 py-1 rounded-md border border-[#2E2E36] bg-[#09090B] text-white text-xs focus:outline-none focus:border-[#FACC15] w-44"
                   />
                   {catalogSearch && (
                     <button
                       type="button"
                       onClick={() => setCatalogSearch('')}
-                      className="cursor-pointer absolute right-1.5 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#475569]"
+                      className="cursor-pointer absolute right-1.5 top-1/2 -translate-y-1/2 text-[#71717A] hover:text-white"
                     >
                       <X size={12} />
                     </button>
                   )}
                 </div>
 
-                <label className="flex items-center gap-1.5 text-[11px] font-medium text-[#475569] cursor-pointer">
+                <label className="flex items-center gap-1.5 text-[11px] font-medium text-[#D4D4D8] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={showAllTradesCatalog}
                     onChange={(e) => setShowAllTradesCatalog(e.target.checked)}
-                    className="rounded border-[#CBD5E1]"
+                    className="rounded border-[#2E2E36] accent-[#22C55E]"
                   />
                   <span>Ver todos</span>
                 </label>
@@ -827,32 +827,32 @@ export function InvoiceEditor({
                     key={catItem.id}
                     type="button"
                     onClick={() => addFromCatalog(catItem)}
-                    className="btn-press cursor-pointer group flex items-start justify-between gap-2 p-2.5 rounded-lg bg-white border border-[#E4E7EB] hover:border-[#1E3A5F] text-left transition-colors"
+                    className="btn-press cursor-pointer group flex items-start justify-between gap-2 p-2.5 rounded-lg bg-[#0D0D10] border border-[#26262C] hover:border-[#FACC15] hover:bg-[#052E16]/40 text-left transition-colors"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#F1F5F9] text-[#475569]">
+                        <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#052E16] text-[#FACC15] border border-[#22C55E]/40">
                           {showAllTradesCatalog ? t.shortName : catItem.category}
                         </span>
-                        <span className="text-xs font-semibold text-[#0F172A] truncate">
+                        <span className="text-xs font-semibold text-white truncate">
                           {catItem.name}
                         </span>
                       </div>
-                      <p className="text-[11px] text-[#64748B] line-clamp-1 mt-0.5">
+                      <p className="text-[11px] text-[#A1A1AA] line-clamp-1 mt-0.5">
                         {catItem.description}
                       </p>
                     </div>
                     <div className="text-right shrink-0">
-                      <div className="text-xs font-bold font-mono-num text-[#059669]">
+                      <div className="text-xs font-bold font-mono-num text-[#4ADE80]">
                         {formatMoney(catItem.defaultPrice, invoice.currency)}
                       </div>
-                      <div className="text-[10px] text-[#64748B]">/{catItem.unit}</div>
+                      <div className="text-[10px] text-[#A1A1AA]">/{catItem.unit}</div>
                     </div>
                   </button>
                 )
               })}
               {filteredCatalog.length === 0 && (
-                <p className="text-xs text-[#64748B] col-span-full py-3 text-center">
+                <p className="text-xs text-[#A1A1AA] col-span-full py-3 text-center">
                   No se encontraron servicios con ese filtro.
                 </p>
               )}
@@ -865,11 +865,11 @@ export function InvoiceEditor({
           {invoice.items.map((item, index) => (
             <div
               key={item.id}
-              className="rounded-xl border border-[#E4E7EB] p-3.5 bg-[#FCFDFF] space-y-2.5"
+              className="rounded-xl border border-[#26262C] p-3.5 bg-[#141418] space-y-2.5"
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold font-mono-num text-[#64748B]">
+                  <span className="text-xs font-bold font-mono-num text-[#FACC15]">
                     #{index + 1}
                   </span>
                   <select
@@ -879,7 +879,7 @@ export function InvoiceEditor({
                         itemType: e.target.value as InvoiceLineItem['itemType'],
                       })
                     }
-                    className="rounded border border-[#E4E7EB] bg-white px-2 py-0.5 text-[11px] font-medium text-[#475569]"
+                    className="rounded border border-[#2E2E36] bg-[#09090B] px-2 py-0.5 text-[11px] font-medium text-[#D4D4D8]"
                   >
                     <option value="servicio">Servicio</option>
                     <option value="mano-obra">Mano de obra</option>
@@ -888,13 +888,13 @@ export function InvoiceEditor({
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <span className="text-xs font-bold font-mono-num text-[#0F172A]">
+                  <span className="text-xs font-bold font-mono-num text-[#4ADE80]">
                     {formatMoney(calculateLineSubtotal(item), invoice.currency)}
                   </span>
                   <button
                     type="button"
                     onClick={() => removeItem(item.id)}
-                    className="cursor-pointer p-1 text-[#94A3B8] hover:text-[#DC2626] rounded transition-colors"
+                    className="cursor-pointer p-1 text-[#71717A] hover:text-[#F87171] rounded transition-colors"
                     aria-label="Eliminar ítem"
                   >
                     <Trash2 size={15} />
@@ -908,20 +908,20 @@ export function InvoiceEditor({
                   value={item.description}
                   onChange={(e) => updateItem(item.id, { description: e.target.value })}
                   placeholder="Descripción del servicio o material (ej: Cambio de tablero seccional)"
-                  className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-xs font-medium focus:outline-none focus:border-[#1E3A5F]"
+                  className="w-full rounded-lg border border-[#2E2E36] bg-[#09090B] text-white px-3 py-2 text-xs font-medium focus:outline-none focus:border-[#FACC15]"
                 />
                 <input
                   type="text"
                   value={item.details || ''}
                   onChange={(e) => updateItem(item.id, { details: e.target.value })}
                   placeholder="Detalle técnico opcional (ej: Incluye disyuntor 40A + 3 térmicas)"
-                  className="w-full rounded-lg border border-[#E4E7EB] bg-white px-3 py-1.5 text-[11px] text-[#475569] focus:outline-none focus:border-[#1E3A5F]"
+                  className="w-full rounded-lg border border-[#26262C] bg-[#09090B] px-3 py-1.5 text-[11px] text-[#D4D4D8] focus:outline-none focus:border-[#FACC15]"
                 />
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <div>
-                  <label className="block text-[10px] font-semibold text-[#64748B] mb-0.5">
+                  <label className="block text-[10px] font-semibold text-[#A1A1AA] mb-0.5">
                     Cantidad
                   </label>
                   <input
@@ -932,18 +932,18 @@ export function InvoiceEditor({
                     onChange={(e) =>
                       updateItem(item.id, { quantity: parseFloat(e.target.value) || 0 })
                     }
-                    className="w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs font-mono-num focus:outline-none focus:border-[#1E3A5F]"
+                    className="w-full rounded-lg border border-[#2E2E36] bg-[#09090B] text-white px-2.5 py-1.5 text-xs font-mono-num focus:outline-none focus:border-[#FACC15]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-semibold text-[#64748B] mb-0.5">
+                  <label className="block text-[10px] font-semibold text-[#A1A1AA] mb-0.5">
                     Unidad
                   </label>
                   <select
                     value={item.unit}
                     onChange={(e) => updateItem(item.id, { unit: e.target.value })}
-                    className="w-full rounded-lg border border-[#CBD5E1] bg-white px-2 py-1.5 text-xs focus:outline-none focus:border-[#1E3A5F]"
+                    className="w-full rounded-lg border border-[#2E2E36] bg-[#09090B] text-white px-2 py-1.5 text-xs focus:outline-none focus:border-[#FACC15]"
                   >
                     {UNITS.map((u) => (
                       <option key={u} value={u}>
@@ -954,7 +954,7 @@ export function InvoiceEditor({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-semibold text-[#64748B] mb-0.5">
+                  <label className="block text-[10px] font-semibold text-[#A1A1AA] mb-0.5">
                     Precio Unitario
                   </label>
                   <input
@@ -965,12 +965,12 @@ export function InvoiceEditor({
                     onChange={(e) =>
                       updateItem(item.id, { unitPrice: parseFloat(e.target.value) || 0 })
                     }
-                    className="w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs font-mono-num focus:outline-none focus:border-[#1E3A5F]"
+                    className="w-full rounded-lg border border-[#2E2E36] bg-[#09090B] text-white px-2.5 py-1.5 text-xs font-mono-num focus:outline-none focus:border-[#FACC15]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-semibold text-[#64748B] mb-0.5">
+                  <label className="block text-[10px] font-semibold text-[#A1A1AA] mb-0.5">
                     Dto. (%)
                   </label>
                   <input
@@ -983,7 +983,7 @@ export function InvoiceEditor({
                         discountPercent: Math.min(100, Math.max(0, parseFloat(e.target.value) || 0)),
                       })
                     }
-                    className="w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-1.5 text-xs font-mono-num focus:outline-none focus:border-[#1E3A5F]"
+                    className="w-full rounded-lg border border-[#2E2E36] bg-[#09090B] text-white px-2.5 py-1.5 text-xs font-mono-num focus:outline-none focus:border-[#FACC15]"
                   />
                 </div>
               </div>
@@ -993,20 +993,20 @@ export function InvoiceEditor({
       </section>
 
       {/* 7. Impuestos, Garantía y Notas */}
-      <section className="bg-white rounded-xl border border-[#E4E7EB] p-4 sm:p-5 space-y-3">
-        <h3 className="text-sm font-bold text-[#0F172A]">
+      <section className="bg-[#0D0D10] rounded-xl border border-[#26262C] p-4 sm:p-5 space-y-3">
+        <h3 className="text-sm font-bold text-white">
           7. Impuestos, Pago y Garantía
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+            <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
               IVA / Impuesto (%)
             </label>
             <select
               value={invoice.taxRate}
               onChange={(e) => updateField('taxRate', parseFloat(e.target.value) || 0)}
-              className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-xs font-mono-num focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs font-mono-num focus:outline-none focus:border-[#FACC15]"
             >
               <option value={0}>0% (Exento / Monotributo)</option>
               <option value={10.5}>10.5%</option>
@@ -1017,7 +1017,7 @@ export function InvoiceEditor({
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+            <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
               Descuento Global (%)
             </label>
             <input
@@ -1031,12 +1031,12 @@ export function InvoiceEditor({
                   Math.min(100, Math.max(0, parseFloat(e.target.value) || 0))
                 )
               }
-              className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs font-mono-num focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs font-mono-num focus:outline-none focus:border-[#FACC15]"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+            <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
               Medio de Pago
             </label>
             <input
@@ -1044,32 +1044,32 @@ export function InvoiceEditor({
               value={invoice.paymentMethod}
               onChange={(e) => updateField('paymentMethod', e.target.value)}
               placeholder="Ej: Transferencia / Efectivo / MercadoPago"
-              className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+          <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
             Garantía del trabajo / servicio
           </label>
           <input
             type="text"
             value={invoice.warranty}
             onChange={(e) => updateField('warranty', e.target.value)}
-            className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+            className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
           />
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+          <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
             Observaciones / Condiciones
           </label>
           <textarea
             rows={2}
             value={invoice.notes}
             onChange={(e) => updateField('notes', e.target.value)}
-            className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+            className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
           />
         </div>
       </section>

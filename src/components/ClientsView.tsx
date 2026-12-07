@@ -69,14 +69,14 @@ export function ClientsView({
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-      <div className="bg-white rounded-xl border border-[#E4E7EB] p-4 sm:p-5 space-y-3 h-fit">
-        <h2 className="text-base font-bold text-[#0F172A]">Nuevo Cliente</h2>
-        <p className="text-xs text-[#64748B]">
+      <div className="bg-[#0D0D10] rounded-xl border border-[#26262C] p-4 sm:p-5 space-y-3 h-fit">
+        <h2 className="text-base font-bold text-white">Nuevo Cliente</h2>
+        <p className="text-xs text-[#A1A1AA]">
           Guarda tus clientes frecuentes para emitir comprobantes en un clic.
         </p>
 
         <div>
-          <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+          <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
             Nombre / Razón Social *
           </label>
           <input
@@ -84,30 +84,30 @@ export function ClientsView({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Ej: Constructora Norte S.A."
-            className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+            className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
           />
         </div>
 
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+            <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
               CUIT / DNI
             </label>
             <input
               type="text"
               value={taxId}
               onChange={(e) => setTaxId(e.target.value)}
-              className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs font-mono-num focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs font-mono-num focus:outline-none focus:border-[#FACC15]"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+            <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
               Condición IVA
             </label>
             <select
               value={taxCondition}
               onChange={(e) => setTaxCondition(e.target.value)}
-              className="w-full rounded-lg border border-[#CBD5E1] bg-white px-2.5 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-2.5 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
             >
               <option value="Consumidor Final">Consumidor Final</option>
               <option value="Responsable Inscripto">Responsable Inscripto</option>
@@ -118,65 +118,65 @@ export function ClientsView({
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+          <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
             Teléfono / WhatsApp
           </label>
           <input
             type="text"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+            className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
           />
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+          <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
             Email
           </label>
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+            className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
           />
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+          <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
             Dirección
           </label>
           <input
             type="text"
             value={address}
             onChange={(e) => setAddress(e.target.value)}
-            className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+            className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
           />
         </div>
 
         <button
           type="button"
           onClick={handleAdd}
-          className="btn-press cursor-pointer w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#1E3A5F] text-white text-xs font-semibold hover:bg-[#162C49]"
+          className="btn-press cursor-pointer w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#15803D] text-[#FACC15] border border-[#FACC15]/80 text-xs font-bold hover:bg-[#166534]"
         >
           <Plus size={15} />
           <span>Guardar cliente</span>
         </button>
       </div>
 
-      <div className="lg:col-span-2 bg-white rounded-xl border border-[#E4E7EB] p-4 sm:p-5 space-y-4">
+      <div className="lg:col-span-2 bg-[#0D0D10] rounded-xl border border-[#26262C] p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-base font-bold text-[#0F172A]">
+          <h2 className="text-base font-bold text-white">
             Agenda de Clientes ({clients.length})
           </h2>
 
           <div className="relative">
-            <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
+            <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar cliente..."
-              className="pl-7 pr-3 py-1.5 rounded-lg border border-[#CBD5E1] text-xs focus:outline-none focus:border-[#1E3A5F]"
+              className="pl-7 pr-3 py-1.5 rounded-lg border border-[#2E2E36] bg-[#141418] text-white text-xs focus:outline-none focus:border-[#FACC15]"
             />
           </div>
         </div>
@@ -187,13 +187,13 @@ export function ClientsView({
             return (
               <div
                 key={client.id}
-                className="rounded-xl border border-[#E4E7EB] p-4 flex flex-col justify-between gap-3 hover:border-[#CBD5E1] transition-colors"
+                className="rounded-xl border border-[#26262C] bg-[#141418] p-4 flex flex-col justify-between gap-3 hover:border-[#22C55E]/60 transition-colors"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h3 className="text-sm font-bold text-[#0F172A]">{client.name}</h3>
-                      <p className="text-[11px] font-mono-num text-[#64748B]">
+                      <h3 className="text-sm font-bold text-white">{client.name}</h3>
+                      <p className="text-[11px] font-mono-num text-[#A1A1AA]">
                         {client.taxId || 'Sin CUIT/DNI'} · {client.taxCondition}
                       </p>
                     </div>
@@ -202,24 +202,24 @@ export function ClientsView({
                       onClick={() =>
                         onChangeClients(clients.filter((c) => c.id !== client.id))
                       }
-                      className="cursor-pointer p-1 text-[#94A3B8] hover:text-[#DC2626]"
+                      className="cursor-pointer p-1 text-[#71717A] hover:text-[#F87171]"
                       title="Eliminar cliente"
                     >
                       <Trash2 size={14} />
                     </button>
                   </div>
 
-                  <div className="mt-2.5 space-y-0.5 text-xs text-[#475569]">
+                  <div className="mt-2.5 space-y-0.5 text-xs text-[#D4D4D8]">
                     {client.phone && <p>Tel: {client.phone}</p>}
                     {client.email && <p>{client.email}</p>}
                     {client.address && <p>{client.address}</p>}
                   </div>
                 </div>
 
-                <div className="pt-2.5 border-t border-[#E4E7EB] flex items-center justify-between gap-2">
-                  <div className="text-[11px] text-[#64748B]">
+                <div className="pt-2.5 border-t border-[#26262C] flex items-center justify-between gap-2">
+                  <div className="text-[11px] text-[#A1A1AA]">
                     {stats.count} comp. ·{' '}
-                    <span className="font-mono-num font-semibold text-[#0F172A]">
+                    <span className="font-mono-num font-semibold text-[#4ADE80]">
                       {formatMoney(stats.total, 'ARS')}
                     </span>
                   </div>
@@ -227,7 +227,7 @@ export function ClientsView({
                   <button
                     type="button"
                     onClick={() => onCreateInvoiceForClient(client)}
-                    className="btn-press cursor-pointer inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#059669] text-white text-[11px] font-semibold hover:bg-[#047857]"
+                    className="btn-press cursor-pointer inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#15803D] text-[#FACC15] border border-[#FACC15]/80 text-[11px] font-bold hover:bg-[#166534]"
                   >
                     <FilePlus2 size={13} />
                     <span>Facturar</span>
@@ -238,7 +238,7 @@ export function ClientsView({
           })}
 
           {filtered.length === 0 && (
-            <p className="col-span-full py-10 text-center text-xs text-[#64748B]">
+            <p className="col-span-full py-10 text-center text-xs text-[#A1A1AA]">
               No se encontraron clientes.
             </p>
           )}

@@ -38,54 +38,54 @@ export function DashboardView({
     <div className="space-y-5">
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-xl border border-[#E4E7EB] p-4">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#64748B]">
+        <div className="bg-[#0D0D10] rounded-xl border border-[#26262C] p-4">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#A1A1AA]">
             <span>Total Comprobantes</span>
-            <FileText size={16} className="text-[#1E3A5F]" />
+            <FileText size={16} className="text-[#FACC15]" />
           </div>
-          <div className="text-2xl font-extrabold font-mono-num text-[#0F172A] mt-2">
+          <div className="text-2xl font-extrabold font-mono-num text-white mt-2">
             {invoices.length}
           </div>
-          <p className="text-[11px] text-[#64748B] mt-1">
+          <p className="text-[11px] text-[#71717A] mt-1">
             Facturas, presupuestos y recibos guardados
           </p>
         </div>
 
-        <div className="bg-white rounded-xl border border-[#E4E7EB] p-4">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#64748B]">
+        <div className="bg-[#0D0D10] rounded-xl border border-[#26262C] p-4">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#A1A1AA]">
             <span>Cobrado (Pagadas)</span>
-            <CheckCircle2 size={16} className="text-[#059669]" />
+            <CheckCircle2 size={16} className="text-[#4ADE80]" />
           </div>
-          <div className="text-2xl font-extrabold font-mono-num text-[#059669] mt-2">
+          <div className="text-2xl font-extrabold font-mono-num text-[#4ADE80] mt-2">
             {formatMoney(paidTotal, 'ARS')}
           </div>
-          <p className="text-[11px] text-[#64748B] mt-1">
+          <p className="text-[11px] text-[#71717A] mt-1">
             {invoices.filter((i) => i.status === 'pagada').length} comprobantes cobrados
           </p>
         </div>
 
-        <div className="bg-white rounded-xl border border-[#E4E7EB] p-4">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#64748B]">
+        <div className="bg-[#0D0D10] rounded-xl border border-[#26262C] p-4">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#A1A1AA]">
             <span>Pendiente de Cobro</span>
-            <Clock size={16} className="text-[#D97706]" />
+            <Clock size={16} className="text-[#FACC15]" />
           </div>
-          <div className="text-2xl font-extrabold font-mono-num text-[#D97706] mt-2">
+          <div className="text-2xl font-extrabold font-mono-num text-[#FACC15] mt-2">
             {formatMoney(pendingTotal, 'ARS')}
           </div>
-          <p className="text-[11px] text-[#64748B] mt-1">
+          <p className="text-[11px] text-[#71717A] mt-1">
             Emitidas o vencidas por cobrar
           </p>
         </div>
 
-        <div className="bg-white rounded-xl border border-[#E4E7EB] p-4">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#64748B]">
+        <div className="bg-[#0D0D10] rounded-xl border border-[#26262C] p-4">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#A1A1AA]">
             <span>Volumen Total Emitido</span>
-            <TrendingUp size={16} className="text-[#2563EB]" />
+            <TrendingUp size={16} className="text-[#22C55E]" />
           </div>
-          <div className="text-2xl font-extrabold font-mono-num text-[#0F172A] mt-2">
+          <div className="text-2xl font-extrabold font-mono-num text-white mt-2">
             {formatMoney(totalAll, 'ARS')}
           </div>
-          <p className="text-[11px] text-[#64748B] mt-1">
+          <p className="text-[11px] text-[#71717A] mt-1">
             Suma acumulada de todos los rubros
           </p>
         </div>
@@ -93,12 +93,12 @@ export function DashboardView({
 
       {/* Breakdown + Quick Launch */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="bg-white rounded-xl border border-[#E4E7EB] p-5 space-y-4">
+        <div className="bg-[#0D0D10] rounded-xl border border-[#26262C] p-5 space-y-4">
           <div>
-            <h3 className="text-sm font-bold text-[#0F172A]">
+            <h3 className="text-sm font-bold text-white">
               Facturación por Rubro / Servicio
             </h3>
-            <p className="text-xs text-[#64748B]">
+            <p className="text-xs text-[#A1A1AA]">
               Rendimiento acumulado según especialidad.
             </p>
           </div>
@@ -109,7 +109,7 @@ export function DashboardView({
               return (
                 <div key={trade.id} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-2 font-semibold text-[#0F172A]">
+                    <div className="flex items-center gap-2 font-semibold text-white">
                       <span
                         className="w-5 h-5 rounded flex items-center justify-center"
                         style={{ backgroundColor: trade.bgSoft, color: trade.textColor }}
@@ -117,15 +117,15 @@ export function DashboardView({
                         <TradeIcon tradeId={trade.id} size={12} />
                       </span>
                       <span>{trade.name}</span>
-                      <span className="text-[11px] font-normal text-[#64748B]">
+                      <span className="text-[11px] font-normal text-[#A1A1AA]">
                         ({count})
                       </span>
                     </div>
-                    <span className="font-mono-num font-bold text-[#0F172A]">
+                    <span className="font-mono-num font-bold text-[#4ADE80]">
                       {formatMoney(total, 'ARS')}
                     </span>
                   </div>
-                  <div className="h-2 rounded-full bg-[#F1F5F9] overflow-hidden">
+                  <div className="h-2 rounded-full bg-[#18181B] overflow-hidden">
                     <div
                       className="h-full rounded-full transition-all duration-300"
                       style={{
@@ -140,12 +140,12 @@ export function DashboardView({
           </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-[#E4E7EB] p-5 space-y-4">
+        <div className="bg-[#0D0D10] rounded-xl border border-[#26262C] p-5 space-y-4">
           <div>
-            <h3 className="text-sm font-bold text-[#0F172A]">
+            <h3 className="text-sm font-bold text-white">
               Acceso Rápido: Nueva Factura por Oficio
             </h3>
-            <p className="text-xs text-[#64748B]">
+            <p className="text-xs text-[#A1A1AA]">
               Inicia un nuevo comprobante con campos y catálogo listos para usar.
             </p>
           </div>
@@ -160,19 +160,19 @@ export function DashboardView({
                     key={id}
                     type="button"
                     onClick={() => onQuickCreateTrade(id)}
-                    className="btn-press cursor-pointer flex items-center gap-3 p-3 rounded-xl border border-[#E4E7EB] hover:border-[#1E3A5F] hover:bg-[#F8FAFC] text-left transition-colors"
+                    className="btn-press cursor-pointer flex items-center gap-3 p-3 rounded-xl border border-[#22C55E]/60 bg-[#052E16] hover:bg-[#14532D] hover:border-[#FACC15] text-left transition-colors"
                   >
                     <div
                       className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-                      style={{ backgroundColor: trade.bgSoft, color: trade.textColor }}
+                      style={{ backgroundColor: '#15803D', color: '#FACC15' }}
                     >
                       <TradeIcon tradeId={id} size={18} />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-bold text-[#0F172A] truncate">
+                      <div className="text-xs font-bold text-[#FACC15] truncate">
                         {trade.name}
                       </div>
-                      <div className="text-[11px] text-[#64748B] truncate">
+                      <div className="text-[11px] text-[#BBF7D0] truncate">
                         Crear comprobante
                       </div>
                     </div>

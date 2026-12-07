@@ -26,10 +26,10 @@ interface InvoiceHistoryViewProps {
 }
 
 const STATUS_BADGE: Record<InvoiceStatus, { label: string; cls: string }> = {
-  borrador: { label: 'Borrador', cls: 'bg-[#F1F5F9] text-[#475569] border-[#CBD5E1]' },
-  emitida: { label: 'Emitida', cls: 'bg-[#DBEAFE] text-[#1E40AF] border-[#BFDBFE]' },
-  pagada: { label: 'Pagada', cls: 'bg-[#D1FAE5] text-[#065F46] border-[#A7F3D0]' },
-  vencida: { label: 'Vencida', cls: 'bg-[#FEE2E2] text-[#991B1B] border-[#FECACA]' },
+  borrador: { label: 'Borrador', cls: 'bg-[#18181B] text-[#D4D4D8] border-[#3F3F46]' },
+  emitida: { label: 'Emitida', cls: 'bg-[#172554] text-[#93C5FD] border-[#2563EB]/60' },
+  pagada: { label: 'Pagada', cls: 'bg-[#052E16] text-[#4ADE80] border-[#22C55E]/60' },
+  vencida: { label: 'Vencida', cls: 'bg-[#450A0A] text-[#FCA5A5] border-[#DC2626]/60' },
 }
 
 export function InvoiceHistoryView({
@@ -91,12 +91,12 @@ export function InvoiceHistoryView({
 
   return (
     <div className="space-y-4">
-      <div className="bg-white rounded-xl border border-[#E4E7EB] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-[#0D0D10] rounded-xl border border-[#26262C] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-base font-bold text-[#0F172A]">
+          <h2 className="text-base font-bold text-white">
             Historial de Comprobantes ({invoices.length})
           </h2>
-          <p className="text-xs text-[#64748B]">
+          <p className="text-xs text-[#A1A1AA]">
             Administra facturas emitidas, presupuestos, estados de cobro y respaldos JSON.
           </p>
         </div>
@@ -106,13 +106,13 @@ export function InvoiceHistoryView({
             type="button"
             onClick={handleExportJson}
             disabled={invoices.length === 0}
-            className="btn-press cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#CBD5E1] text-xs font-medium text-[#334155] hover:bg-[#F8FAFC] disabled:opacity-50"
+            className="btn-press cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#22C55E]/70 bg-[#052E16] text-xs font-semibold text-[#FACC15] hover:bg-[#14532D] disabled:opacity-50"
           >
             <Download size={14} />
             <span>Exportar JSON</span>
           </button>
 
-          <label className="btn-press cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#CBD5E1] text-xs font-medium text-[#334155] hover:bg-[#F8FAFC]">
+          <label className="btn-press cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#22C55E]/70 bg-[#052E16] text-xs font-semibold text-[#FACC15] hover:bg-[#14532D]">
             <Upload size={14} />
             <span>Importar JSON</span>
             <input
@@ -126,22 +126,22 @@ export function InvoiceHistoryView({
       </div>
 
       {/* Filters */}
-      <div className="bg-white rounded-xl border border-[#E4E7EB] p-3.5 flex flex-wrap gap-3 items-center">
+      <div className="bg-[#0D0D10] rounded-xl border border-[#26262C] p-3.5 flex flex-wrap gap-3 items-center">
         <div className="relative flex-1 min-w-[200px]">
-          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
+          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#71717A]" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar por cliente, número o servicio..."
-            className="w-full pl-8 pr-3 py-2 rounded-lg border border-[#CBD5E1] text-xs focus:outline-none focus:border-[#1E3A5F]"
+            className="w-full pl-8 pr-3 py-2 rounded-lg border border-[#2E2E36] bg-[#141418] text-white text-xs focus:outline-none focus:border-[#FACC15]"
           />
         </div>
 
         <select
           value={filterTrade}
           onChange={(e) => setFilterTrade(e.target.value as TradeId | 'all')}
-          className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-xs font-medium focus:outline-none focus:border-[#1E3A5F]"
+          className="rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs font-medium focus:outline-none focus:border-[#FACC15]"
         >
           <option value="all">Todos los rubros</option>
           {Object.values(TRADES).map((t) => (
@@ -154,7 +154,7 @@ export function InvoiceHistoryView({
         <select
           value={filterStatus}
           onChange={(e) => setFilterStatus(e.target.value as InvoiceStatus | 'all')}
-          className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-xs font-medium focus:outline-none focus:border-[#1E3A5F]"
+          className="rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs font-medium focus:outline-none focus:border-[#FACC15]"
         >
           <option value="all">Todos los estados</option>
           <option value="borrador">Borrador</option>
@@ -165,13 +165,13 @@ export function InvoiceHistoryView({
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-xl border border-[#E4E7EB] overflow-hidden">
+      <div className="bg-[#0D0D10] rounded-xl border border-[#26262C] overflow-hidden">
         {filtered.length === 0 ? (
           <div className="py-14 text-center px-4">
-            <p className="text-sm font-semibold text-[#334155]">
+            <p className="text-sm font-semibold text-white">
               No hay comprobantes para mostrar
             </p>
-            <p className="text-xs text-[#64748B] mt-1">
+            <p className="text-xs text-[#A1A1AA] mt-1">
               Crea y guarda tu primera factura o presupuesto desde la pestaña principal.
             </p>
           </div>
@@ -179,7 +179,7 @@ export function InvoiceHistoryView({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#F8FAFC] border-b border-[#E4E7EB] text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+                <tr className="bg-[#141418] border-b border-[#26262C] text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]">
                   <th className="py-3 px-4">Comprobante</th>
                   <th className="py-3 px-4">Rubro</th>
                   <th className="py-3 px-4">Cliente</th>
@@ -189,18 +189,18 @@ export function InvoiceHistoryView({
                   <th className="py-3 px-4 text-right">Acciones</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E4E7EB] text-xs">
+              <tbody className="divide-y divide-[#26262C] text-xs">
                 {filtered.map((inv) => {
                   const trade = TRADES[inv.tradeId] || TRADES.general
                   const totals = calculateInvoiceTotals(inv)
                   const st = STATUS_BADGE[inv.status]
                   return (
-                    <tr key={inv.id} className="hover:bg-[#F8FAFC] transition-colors">
+                    <tr key={inv.id} className="hover:bg-[#141418] transition-colors">
                       <td className="py-3 px-4 whitespace-nowrap">
-                        <div className="font-bold text-[#0F172A]">
+                        <div className="font-bold text-white">
                           {inv.documentKind} {inv.documentKind === 'FACTURA' ? inv.letter : ''}
                         </div>
-                        <div className="text-[11px] font-mono-num text-[#64748B]">
+                        <div className="text-[11px] font-mono-num text-[#A1A1AA]">
                           {inv.pointOfSale}-{inv.number}
                         </div>
                       </td>
@@ -218,16 +218,16 @@ export function InvoiceHistoryView({
                         </span>
                       </td>
                       <td className="py-3 px-4">
-                        <div className="font-semibold text-[#0F172A]">
+                        <div className="font-semibold text-white">
                           {inv.client.name || 'Sin cliente'}
                         </div>
                         {inv.client.taxId && (
-                          <div className="text-[11px] font-mono-num text-[#64748B]">
+                          <div className="text-[11px] font-mono-num text-[#A1A1AA]">
                             {inv.client.taxId}
                           </div>
                         )}
                       </td>
-                      <td className="py-3 px-4 whitespace-nowrap font-mono-num text-[#475569]">
+                      <td className="py-3 px-4 whitespace-nowrap font-mono-num text-[#D4D4D8]">
                         {formatDateES(inv.issueDate)}
                       </td>
                       <td className="py-3 px-4 whitespace-nowrap">
@@ -244,7 +244,7 @@ export function InvoiceHistoryView({
                           <option value="vencida">Vencida</option>
                         </select>
                       </td>
-                      <td className="py-3 px-4 whitespace-nowrap text-right font-mono-num font-bold text-[#0F172A]">
+                      <td className="py-3 px-4 whitespace-nowrap text-right font-mono-num font-bold text-[#4ADE80]">
                         {formatMoney(totals.grandTotal, inv.currency)}
                       </td>
                       <td className="py-3 px-4 whitespace-nowrap text-right">
@@ -253,7 +253,7 @@ export function InvoiceHistoryView({
                             type="button"
                             onClick={() => onEdit(inv)}
                             title="Abrir en editor"
-                            className="cursor-pointer p-1.5 rounded-lg text-[#475569] hover:text-[#1E3A5F] hover:bg-[#E2E8F0]/60"
+                            className="cursor-pointer p-1.5 rounded-lg text-[#FACC15] bg-[#052E16] hover:bg-[#14532D] border border-[#22C55E]/40"
                           >
                             <FileEdit size={15} />
                           </button>
@@ -261,7 +261,7 @@ export function InvoiceHistoryView({
                             type="button"
                             onClick={() => onPrintInvoice(inv)}
                             title="Imprimir / Guardar PDF"
-                            className="cursor-pointer p-1.5 rounded-lg text-[#475569] hover:text-[#059669] hover:bg-[#D1FAE5]/60"
+                            className="cursor-pointer p-1.5 rounded-lg text-[#FACC15] bg-[#052E16] hover:bg-[#14532D] border border-[#22C55E]/40"
                           >
                             <Printer size={15} />
                           </button>
@@ -269,7 +269,7 @@ export function InvoiceHistoryView({
                             type="button"
                             onClick={() => onDuplicate(inv)}
                             title="Duplicar comprobante"
-                            className="cursor-pointer p-1.5 rounded-lg text-[#475569] hover:text-[#2563EB] hover:bg-[#DBEAFE]/60"
+                            className="cursor-pointer p-1.5 rounded-lg text-[#FACC15] bg-[#052E16] hover:bg-[#14532D] border border-[#22C55E]/40"
                           >
                             <Copy size={15} />
                           </button>
@@ -278,7 +278,7 @@ export function InvoiceHistoryView({
                               type="button"
                               onClick={() => onConvertToInvoice(inv)}
                               title="Convertir Presupuesto a Factura"
-                              className="cursor-pointer p-1.5 rounded-lg text-[#475569] hover:text-[#7C3AED] hover:bg-[#EDE9FE]/60"
+                              className="cursor-pointer p-1.5 rounded-lg text-[#FACC15] bg-[#15803D] hover:bg-[#166534] border border-[#FACC15]/70"
                             >
                               <ArrowRightLeft size={15} />
                             </button>
@@ -287,7 +287,7 @@ export function InvoiceHistoryView({
                             type="button"
                             onClick={() => onDelete(inv.id)}
                             title="Eliminar"
-                            className="cursor-pointer p-1.5 rounded-lg text-[#94A3B8] hover:text-[#DC2626] hover:bg-[#FEE2E2]/60"
+                            className="cursor-pointer p-1.5 rounded-lg text-[#A1A1AA] hover:text-[#F87171] hover:bg-[#450A0A]/60"
                           >
                             <Trash2 size={15} />
                           </button>

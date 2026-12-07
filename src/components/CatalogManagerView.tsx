@@ -67,12 +67,12 @@ export function CatalogManagerView({
 
   return (
     <div className="space-y-4">
-      <div className="bg-white rounded-xl border border-[#E4E7EB] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-[#0D0D10] rounded-xl border border-[#26262C] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-base font-bold text-[#0F172A]">
+          <h2 className="text-base font-bold text-white">
             Catálogo de Servicios y Tarifario por Rubro
           </h2>
-          <p className="text-xs text-[#64748B]">
+          <p className="text-xs text-[#A1A1AA]">
             Personaliza tus precios de referencia para cargar facturas en segundos.
           </p>
         </div>
@@ -80,7 +80,7 @@ export function CatalogManagerView({
         <button
           type="button"
           onClick={handleResetDefaults}
-          className="btn-press cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#CBD5E1] text-xs font-medium text-[#334155] hover:bg-[#F8FAFC]"
+          className="btn-press cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#22C55E]/70 bg-[#052E16] text-xs font-semibold text-[#FACC15] hover:bg-[#14532D]"
         >
           <RotateCcw size={14} />
           <span>Restaurar catálogo base</span>
@@ -99,8 +99,8 @@ export function CatalogManagerView({
               onClick={() => setSelectedTrade(id)}
               className={`btn-press cursor-pointer inline-flex items-center gap-2 px-3 py-2 rounded-lg border text-xs font-semibold transition-colors ${
                 active
-                  ? 'bg-[#1E3A5F] text-white border-[#1E3A5F]'
-                  : 'bg-white text-[#334155] border-[#E4E7EB] hover:bg-[#F8FAFC]'
+                  ? 'bg-[#15803D] text-[#FACC15] border-[#FACC15]/80'
+                  : 'bg-[#0D0D10] text-[#D4D4D8] border-[#26262C] hover:border-[#22C55E]/70 hover:text-[#FACC15]'
               }`}
             >
               <TradeIcon tradeId={id} size={14} />
@@ -112,13 +112,13 @@ export function CatalogManagerView({
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Add Service Form */}
-        <div className="bg-white rounded-xl border border-[#E4E7EB] p-4 sm:p-5 space-y-3 h-fit">
-          <h3 className="text-sm font-bold text-[#0F172A]">
+        <div className="bg-[#0D0D10] rounded-xl border border-[#26262C] p-4 sm:p-5 space-y-3 h-fit">
+          <h3 className="text-sm font-bold text-white">
             Agregar servicio a {TRADES[selectedTrade].shortName}
           </h3>
 
           <div>
-            <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+            <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
               Nombre del servicio *
             </label>
             <input
@@ -126,12 +126,12 @@ export function CatalogManagerView({
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               placeholder="Ej: Instalación de tablero trifásico"
-              className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+            <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
               Detalle / Alcance
             </label>
             <textarea
@@ -139,37 +139,37 @@ export function CatalogManagerView({
               value={newDesc}
               onChange={(e) => setNewDesc(e.target.value)}
               placeholder="Qué incluye este servicio..."
-              className="w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-3 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
             />
           </div>
 
           <div className="grid grid-cols-3 gap-2">
             <div>
-              <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+              <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
                 Categoría
               </label>
               <input
                 type="text"
                 value={newCategory}
                 onChange={(e) => setNewCategory(e.target.value)}
-                className="w-full rounded-lg border border-[#CBD5E1] px-2.5 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+                className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-2.5 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+              <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
                 Unidad
               </label>
               <input
                 type="text"
                 value={newUnit}
                 onChange={(e) => setNewUnit(e.target.value)}
-                className="w-full rounded-lg border border-[#CBD5E1] px-2.5 py-2 text-xs focus:outline-none focus:border-[#1E3A5F]"
+                className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-2.5 py-2 text-xs focus:outline-none focus:border-[#FACC15]"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+              <label className="block text-[11px] font-semibold text-[#D4D4D8] mb-1">
                 Precio Ref.
               </label>
               <input
@@ -177,7 +177,7 @@ export function CatalogManagerView({
                 value={newPrice}
                 onChange={(e) => setNewPrice(e.target.value)}
                 placeholder="0"
-                className="w-full rounded-lg border border-[#CBD5E1] px-2.5 py-2 text-xs font-mono-num focus:outline-none focus:border-[#1E3A5F]"
+                className="w-full rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-2.5 py-2 text-xs font-mono-num focus:outline-none focus:border-[#FACC15]"
               />
             </div>
           </div>
@@ -185,7 +185,7 @@ export function CatalogManagerView({
           <button
             type="button"
             onClick={handleAddService}
-            className="btn-press cursor-pointer w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#059669] text-white text-xs font-semibold hover:bg-[#047857]"
+            className="btn-press cursor-pointer w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#15803D] text-[#FACC15] border border-[#FACC15]/80 text-xs font-bold hover:bg-[#166534]"
           >
             <Plus size={15} />
             <span>Agregar al catálogo</span>
@@ -193,24 +193,24 @@ export function CatalogManagerView({
         </div>
 
         {/* List */}
-        <div className="lg:col-span-2 bg-white rounded-xl border border-[#E4E7EB] p-4 sm:p-5 space-y-3">
+        <div className="lg:col-span-2 bg-[#0D0D10] rounded-xl border border-[#26262C] p-4 sm:p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-bold text-[#0F172A]">
+            <h3 className="text-sm font-bold text-white">
               Servicios cargados ({filtered.length})
             </h3>
             <div className="relative">
-              <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
+              <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Filtrar servicios..."
-                className="pl-7 pr-3 py-1.5 rounded-lg border border-[#CBD5E1] text-xs focus:outline-none focus:border-[#1E3A5F]"
+                className="pl-7 pr-3 py-1.5 rounded-lg border border-[#2E2E36] bg-[#141418] text-white text-xs focus:outline-none focus:border-[#FACC15]"
               />
             </div>
           </div>
 
-          <div className="divide-y divide-[#E4E7EB]">
+          <div className="divide-y divide-[#26262C]">
             {filtered.map((item) => (
               <div
                 key={item.id}
@@ -218,19 +218,19 @@ export function CatalogManagerView({
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#F1F5F9] text-[#475569]">
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#052E16] text-[#FACC15] border border-[#22C55E]/40">
                       {item.category}
                     </span>
-                    <span className="text-xs font-bold text-[#0F172A]">
+                    <span className="text-xs font-bold text-white">
                       {item.name}
                     </span>
                   </div>
-                  <p className="text-xs text-[#64748B] mt-0.5">{item.description}</p>
+                  <p className="text-xs text-[#A1A1AA] mt-0.5">{item.description}</p>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
                   <div className="flex items-center gap-1">
-                    <span className="text-xs text-[#64748B]">$</span>
+                    <span className="text-xs text-[#A1A1AA]">$</span>
                     <input
                       type="number"
                       value={item.defaultPrice}
@@ -238,17 +238,17 @@ export function CatalogManagerView({
                         handleUpdatePrice(item.id, parseFloat(e.target.value) || 0)
                       }
                       aria-label={`Precio de ${item.name}`}
-                      className="w-28 rounded-lg border border-[#CBD5E1] px-2.5 py-1.5 text-xs font-mono-num text-right focus:outline-none focus:border-[#1E3A5F]"
+                      className="w-28 rounded-lg border border-[#2E2E36] bg-[#141418] text-white px-2.5 py-1.5 text-xs font-mono-num text-right focus:outline-none focus:border-[#FACC15]"
                     />
-                    <span className="text-[11px] text-[#64748B] w-12">/{item.unit}</span>
+                    <span className="text-[11px] text-[#A1A1AA] w-12">/{item.unit}</span>
                   </div>
-                  <span className="hidden xl:inline text-[11px] font-mono-num text-[#059669]">
+                  <span className="hidden xl:inline text-[11px] font-mono-num text-[#4ADE80]">
                     {formatMoney(item.defaultPrice, 'ARS')}
                   </span>
                   <button
                     type="button"
                     onClick={() => handleDelete(item.id)}
-                    className="cursor-pointer p-1.5 text-[#94A3B8] hover:text-[#DC2626] rounded"
+                    className="cursor-pointer p-1.5 text-[#71717A] hover:text-[#F87171] rounded"
                     title="Eliminar servicio"
                   >
                     <Trash2 size={15} />
@@ -257,7 +257,7 @@ export function CatalogManagerView({
               </div>
             ))}
             {filtered.length === 0 && (
-              <p className="py-8 text-center text-xs text-[#64748B]">
+              <p className="py-8 text-center text-xs text-[#A1A1AA]">
                 No hay servicios en este rubro con ese criterio.
               </p>
             )}
